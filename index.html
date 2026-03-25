@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kisali Thumara — Mechatronics Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+
+:root{
+  --ink:#0d0d12;
+  --ink2:#13131c;
+  --ink3:#1a1a26;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.13);
+  --text:#dde1ec;
+  --muted:#7a7f96;
+  --faint:#3a3f55;
+  --gold:#e8c96d;
+  --teal:#4ecdc4;
+  --rose:#f76c6c;
+  --card:#101019;
+}
+
+body{background:var(--ink);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--faint);border-radius:2px}
+::selection{background:rgba(232,201,109,0.22);color:var(--gold)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3.5rem;height:64px;background:rgba(13,13,18,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--gold);letter-spacing:.03em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;border:1px solid var(--gold);padding:.42rem 1rem;border-radius:3px;transition:all .25s}
+.nav-cta:hover{background:var(--gold);color:var(--ink)}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 400px;align-items:center;gap:4rem;padding:8rem 3.5rem 4rem;max-width:1260px;margin:0 auto}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:1.75rem;opacity:0;animation:rise .7s .1s ease forwards}
+.hero-eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--teal)}
+
+h1.hero-name{font-family:'DM Serif Display',serif;font-size:clamp(3rem,7vw,6.2rem);line-height:1.02;letter-spacing:-.01em;color:var(--text);margin-bottom:.35rem;opacity:0;animation:rise .8s .25s ease forwards}
+.hero-name em{font-style:italic;color:var(--gold)}
+
+.hero-subtitle{font-family:'DM Mono',monospace;font-size:.8rem;color:var(--muted);letter-spacing:.08em;margin-bottom:1.75rem;opacity:0;animation:rise .7s .4s ease forwards}
+
+.hero-bio{font-size:.97rem;color:var(--muted);line-height:1.8;max-width:520px;margin-bottom:2.5rem;opacity:0;animation:rise .7s .55s ease forwards}
+.hero-bio strong{color:var(--text);font-weight:600}
+
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:rise .7s .7s ease forwards}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.6rem;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all .25s;cursor:pointer}
+.btn-gold{background:var(--gold);color:var(--ink);font-weight:500}
+.btn-gold:hover{background:#f0d580;transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,201,109,.22)}
+.btn-ghost{border:1px solid var(--border2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+/* stat card */
+.hero-right{opacity:0;animation:rise .9s .8s ease forwards}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2.25rem;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(232,201,109,.07) 0%,transparent 70%);pointer-events:none}
+.sc-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-bottom:1.75rem}
+.stat-val{font-family:'DM Serif Display',serif;font-size:2.5rem;color:var(--gold);line-height:1;margin-bottom:.25rem}
+.stat-desc{font-size:.68rem;color:var(--muted);line-height:1.4}
+.sc-divider{height:1px;background:var(--border);margin-bottom:1.4rem}
+.c-list{list-style:none}
+.c-list li{display:flex;align-items:center;gap:.75rem;padding:.55rem 0;font-size:.77rem;color:var(--muted);border-bottom:1px solid var(--border)}
+.c-list li:last-child{border-bottom:none}
+.c-list a{color:var(--text);text-decoration:none;transition:color .2s}
+.c-list a:hover{color:var(--gold)}
+.ci{width:28px;height:28px;background:var(--ink3);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--gold);flex-shrink:0}
+
+/* SECTIONS */
+.section{max-width:1260px;margin:0 auto;padding:6rem 3.5rem}
+.alt-bg{background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+.sec-head{display:flex;align-items:center;gap:1.25rem;margin-bottom:3.25rem}
+.s-num{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--gold);letter-spacing:.15em;flex-shrink:0}
+h2.s-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.01em;line-height:1.1;color:var(--text)}
+.s-line{flex:1;height:1px;background:var(--border)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-text p{font-size:.93rem;color:var(--muted);line-height:1.85;margin-bottom:1rem}
+.about-text p strong{color:var(--text);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.5rem}
+.chip{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .7rem;border:1px solid var(--border2);border-radius:3px;color:var(--muted);transition:all .2s}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.info-block{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1.1rem}
+.ib-title{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:1rem 1.4rem;background:rgba(232,201,109,.04);border-bottom:1px solid var(--border)}
+.ib-row{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1.4rem;font-size:.8rem;border-bottom:1px solid var(--border)}
+.ib-row:last-child{border-bottom:none}
+.ib-l{color:var(--muted)}.ib-r{color:var(--text);font-weight:500}
+.ib-r.gold{color:var(--gold);font-family:'DM Serif Display',serif;font-size:.98rem}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.2rem}
+.sk-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.65rem;transition:border-color .25s,transform .25s;position:relative;overflow:hidden}
+.sk-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;border-radius:0 0 10px 10px;opacity:0;transition:opacity .25s}
+.sk-card.ct::after{background:var(--teal)}
+.sk-card.cg::after{background:var(--gold)}
+.sk-card.cr::after{background:var(--rose)}
+.sk-card.cb::after{background:#70a9f7}
+.sk-card:hover{transform:translateY(-4px);border-color:var(--border2)}
+.sk-card:hover::after{opacity:1}
+.sk-icon{font-size:1.5rem;margin-bottom:.85rem}
+.sk-name{font-weight:600;font-size:.83rem;color:var(--text);margin-bottom:.85rem}
+.sk-pills{display:flex;flex-wrap:wrap;gap:.32rem}
+.sk-pill{font-family:'DM Mono',monospace;font-size:.58rem;padding:.18rem .52rem;border-radius:3px;background:var(--ink3);color:var(--muted)}
+
+/* EXPERIENCE */
+.exp-entry{display:grid;grid-template-columns:210px 1fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--border)}
+.exp-entry:last-child{border-bottom:none;padding-bottom:0}
+.exp-period{font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.1em;color:var(--teal);margin-bottom:.5rem}
+.exp-co{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--text);margin-bottom:.2rem}
+.exp-loc{font-size:.7rem;color:var(--muted)}
+.exp-role{display:inline-block;font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:rgba(232,201,109,.08);padding:.22rem .7rem;border-radius:3px;margin-bottom:1.1rem}
+.exp-pts{list-style:none}
+.exp-pts li{display:flex;gap:.7rem;font-size:.86rem;color:var(--muted);line-height:1.7;margin-bottom:.55rem}
+.exp-pts li::before{content:'▸';color:var(--teal);font-size:.68rem;margin-top:.25rem;flex-shrink:0}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.proj-card:hover{transform:translateY(-5px);border-color:var(--border2)}
+.proj-banner{height:5px}
+.pg{background:linear-gradient(90deg,var(--gold),#f0c040)}
+.pt{background:linear-gradient(90deg,var(--teal),#6ee7e7)}
+.pr{background:linear-gradient(90deg,var(--rose),#ff9b9b)}
+.pb{background:linear-gradient(90deg,#70a9f7,#a78bfa)}
+.pgr{background:linear-gradient(90deg,#52c97a,#a3e4b7)}
+.po{background:linear-gradient(90deg,#f9a95a,#ffd18c)}
+.proj-body{padding:1.45rem;flex:1;display:flex;flex-direction:column}
+.proj-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;padding:.18rem .52rem;border-radius:3px;margin-bottom:.8rem}
+.bg{background:rgba(232,201,109,.1);color:var(--gold)}
+.bt{background:rgba(78,205,196,.1);color:var(--teal)}
+.br{background:rgba(247,108,108,.1);color:var(--rose)}
+.bb{background:rgba(112,169,247,.1);color:#70a9f7}
+.bgr{background:rgba(82,201,122,.1);color:#52c97a}
+.bo{background:rgba(249,169,90,.1);color:#f9a95a}
+.proj-title{font-weight:600;font-size:.9rem;color:var(--text);line-height:1.35;margin-bottom:.65rem}
+.proj-desc{font-size:.78rem;color:var(--muted);line-height:1.72;flex:1;margin-bottom:1.1rem}
+.proj-foot{display:flex;flex-wrap:wrap;gap:.32rem;padding-top:.9rem;border-top:1px solid var(--border)}
+.ptag{font-family:'DM Mono',monospace;font-size:.57rem;padding:.16rem .48rem;border-radius:3px;background:var(--ink3);color:var(--faint)}
+.pdate{margin-left:auto;font-family:'DM Mono',monospace;font-size:.57rem;color:var(--faint);white-space:nowrap}
+
+/* EDUCATION */
+.edu-list{display:flex;flex-direction:column;gap:1.1rem}
+.edu-card{display:grid;grid-template-columns:190px 1fr;gap:2.5rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.85rem;transition:border-color .25s}
+.edu-card:hover{border-color:var(--border2)}
+.edu-period{font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.1em;color:var(--gold)}
+.edu-deg{font-family:'DM Serif Display',serif;font-size:1.08rem;color:var(--text);margin-bottom:.28rem}
+.edu-school{font-size:.8rem;color:var(--teal);margin-bottom:.6rem}
+.edu-detail{display:inline-block;font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.08em;padding:.22rem .7rem;border:1px solid var(--border2);border-radius:3px;color:var(--text)}
+
+/* EXTRACURRICULARS */
+.extra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.1rem}
+.extra-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.65rem;transition:border-color .25s,transform .25s}
+.extra-card:hover{transform:translateY(-3px);border-color:var(--border2)}
+.extra-org{font-weight:600;font-size:.88rem;color:var(--text);margin-bottom:.3rem}
+.extra-role{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em;color:var(--gold);margin-bottom:.75rem}
+.extra-desc{font-size:.78rem;color:var(--muted);line-height:1.7}
+
+/* CONTACT */
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-left p{font-size:.93rem;color:var(--muted);line-height:1.75;margin-bottom:1.75rem}
+.c-links{display:flex;flex-direction:column;gap:.85rem}
+.c-link{display:flex;align-items:center;gap:.9rem;text-decoration:none;padding:.95rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:8px;transition:all .25s}
+.c-link:hover{border-color:var(--gold);transform:translateX(4px)}
+.cli-icon{width:34px;height:34px;background:var(--ink3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.cli-label{font-size:.62rem;font-family:'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cli-val{font-size:.83rem;color:var(--text)}
+.ref-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:2.1rem}
+.ref-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem}
+.ref-name{font-family:'DM Serif Display',serif;font-size:1.18rem;color:var(--text);margin-bottom:.35rem}
+.ref-pos{font-size:.78rem;color:var(--teal);margin-bottom:.2rem}
+.ref-dept{font-size:.78rem;color:var(--muted);margin-bottom:1.3rem}
+.ref-div{height:1px;background:var(--border);margin-bottom:1.2rem}
+.ref-rows{list-style:none}
+.ref-rows li{display:flex;align-items:center;gap:.7rem;font-size:.78rem;color:var(--muted);padding:.42rem 0;border-bottom:1px solid var(--border)}
+.ref-rows li:last-child{border-bottom:none}
+.ref-rows a{color:var(--text);text-decoration:none;transition:color .2s}
+.ref-rows a:hover{color:var(--gold)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.65rem 3.5rem;display:flex;align-items:center;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted)}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr;gap:3rem}
+  .hero-right{max-width:460px}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-inner{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  #hero{padding:6rem 1.5rem 3rem}
+  .section{padding:4rem 1.5rem}
+  .about-grid{grid-template-columns:1fr}
+  .exp-entry{grid-template-columns:1fr;gap:.75rem}
+  .edu-card{grid-template-columns:1fr;gap:.75rem}
+  .proj-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:.5rem;text-align:center;padding:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Kisali Thumara</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:kisalithumara2002@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div>
+    <div class="hero-eyebrow">Mechatronics Engineer · Sri Lanka</div>
+    <h1 class="hero-name">Kisali<br><em>Thumara</em></h1>
+    <div class="hero-subtitle">B.Sc. Eng. (Hons) — University of Moratuwa</div>
+    <p class="hero-bio">
+      Final-year undergraduate passionate about <strong>intelligent robotic systems</strong>.
+      I design, build and simulate autonomous robots — from underwater vehicles to eldercare assistants —
+      using <strong>ROS2, embedded systems</strong> and <strong>computer vision</strong>.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:kisalithumara2002@gmail.com" class="btn btn-gold">Get In Touch →</a>
+      <a href="https://linkedin.com/in/kisalithumara" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+      <a href="#projects" class="btn btn-ghost">View Projects ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="sc-label">// At a Glance</div>
+      <div class="stats-row">
+        <div>
+          <div class="stat-val">3.67</div>
+          <div class="stat-desc">CGPA at University of Moratuwa</div>
+        </div>
+        <div>
+          <div class="stat-val">8+</div>
+          <div class="stat-desc">Robotics & embedded projects</div>
+        </div>
+        <div>
+          <div class="stat-val">11<sup style="font-size:.45em">th</sup></div>
+          <div class="stat-desc">International rank AUV Singapore</div>
+        </div>
+        <div>
+          <div class="stat-val">4</div>
+          <div class="stat-desc">Club leadership positions</div>
+        </div>
+      </div>
+      <div class="sc-divider"></div>
+      <ul class="c-list">
+        <li><div class="ci">✉</div><a href="mailto:kisalithumara2002@gmail.com">kisalithumara2002@gmail.com</a></li>
+        <li><div class="ci">☎</div><a href="tel:+94714426647">+94 714 426 647</a></li>
+        <li><div class="ci">in</div><a href="https://linkedin.com/in/kisalithumara" target="_blank">linkedin.com/in/kisalithumara</a></li>
+        <li><div class="ci">📍</div><span>Colombo, Sri Lanka</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="alt-bg">
+<section id="about" class="section">
+  <div class="sec-head reveal">
+    <span class="s-num">01</span>
+    <h2 class="s-title">About Me</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>Mechatronics Engineering undergraduate</strong> at the University of Moratuwa with a 3.67 CGPA, driven by a passion for building systems that sit at the crossroads of mechanics, electronics, and software intelligence.</p>
+      <p>My work spans <strong>autonomous robot design</strong>, embedded control systems, IoT platforms, and simulation-driven engineering. I thrive on projects that require tight hardware-software integration — from real-time motor control loops to computer-vision-guided navigation stacks.</p>
+      <p>I've competed internationally with an <strong>Autonomous Underwater Vehicle team in Singapore</strong>, worked as a Trainee Electronics Engineer at Zone24x7, and currently lead my final-year project building an eldercare assistive robot.</p>
+      <p>Beyond the lab, I hold leadership roles in the <strong>IMechE Student Chapter</strong> (Secretary 2026/27) and the Rotaract Club of UOM, where I've chaired four major events.</p>
+      <div class="chips">
+        <span class="chip">Automation</span>
+        <span class="chip">Robotics</span>
+        <span class="chip">Machine Learning</span>
+        <span class="chip">Autonomous Systems</span>
+        <span class="chip">Control Theory</span>
+        <span class="chip">Embedded Systems</span>
+        <span class="chip">Computer Vision</span>
+        <span class="chip">MEMS</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="info-block">
+        <div class="ib-title">// Education Summary</div>
+        <div class="ib-row"><span class="ib-l">Degree</span><span class="ib-r">B.Sc. Eng. (Hons)</span></div>
+        <div class="ib-row"><span class="ib-l">CGPA</span><span class="ib-r gold">3.67</span></div>
+        <div class="ib-row"><span class="ib-l">University</span><span class="ib-r">University of Moratuwa</span></div>
+        <div class="ib-row"><span class="ib-l">A/L Result</span><span class="ib-r">3A · Island Rank 176</span></div>
+        <div class="ib-row"><span class="ib-l">O/L Result</span><span class="ib-r">9A</span></div>
+      </div>
+      <div class="info-block">
+        <div class="ib-title">// Languages</div>
+        <div class="ib-row"><span class="ib-l">English</span><span class="ib-r">Fluent</span></div>
+        <div class="ib-row"><span class="ib-l">Sinhala</span><span class="ib-r">Native</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="sec-head reveal">
+    <span class="s-num">02</span>
+    <h2 class="s-title">Technical Skills</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="sk-card ct reveal">
+      <div class="sk-icon">💻</div>
+      <div class="sk-name">Programming Languages</div>
+      <div class="sk-pills"><span class="sk-pill">C++</span><span class="sk-pill">Python</span><span class="sk-pill">Ladder Programming</span></div>
+    </div>
+    <div class="sk-card cg reveal">
+      <div class="sk-icon">🤖</div>
+      <div class="sk-name">Robotics & AI Frameworks</div>
+      <div class="sk-pills"><span class="sk-pill">ROS</span><span class="sk-pill">ROS2</span><span class="sk-pill">OpenCV</span><span class="sk-pill">YOLO</span><span class="sk-pill">Tkinter</span></div>
+    </div>
+    <div class="sk-card cr reveal">
+      <div class="sk-icon">🔧</div>
+      <div class="sk-name">CAD & Simulation</div>
+      <div class="sk-pills"><span class="sk-pill">SolidWorks</span><span class="sk-pill">Gazebo</span><span class="sk-pill">Adams</span><span class="sk-pill">MATLAB</span><span class="sk-pill">Ansys</span><span class="sk-pill">COMSOL</span></div>
+    </div>
+    <div class="sk-card cb reveal">
+      <div class="sk-icon">⚡</div>
+      <div class="sk-name">Electronics & IoT</div>
+      <div class="sk-pills"><span class="sk-pill">ESP32</span><span class="sk-pill">Arduino</span><span class="sk-pill">Raspberry Pi</span><span class="sk-pill">Altium</span><span class="sk-pill">TIA-Portal</span><span class="sk-pill">Firebase</span></div>
+    </div>
+    <div class="sk-card ct reveal">
+      <div class="sk-icon">🗄️</div>
+      <div class="sk-name">Databases</div>
+      <div class="sk-pills"><span class="sk-pill">MySQL</span><span class="sk-pill">Firebase Realtime DB</span></div>
+    </div>
+    <div class="sk-card cg reveal">
+      <div class="sk-icon">🛠️</div>
+      <div class="sk-name">Mechanical Engineering</div>
+      <div class="sk-pills"><span class="sk-pill">Kinematics & Dynamics</span><span class="sk-pill">Control Systems</span><span class="sk-pill">FEA</span><span class="sk-pill">MEMS Design</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div class="alt-bg">
+<section id="experience" class="section">
+  <div class="sec-head reveal">
+    <span class="s-num">03</span>
+    <h2 class="s-title">Experience</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="exp-entry reveal">
+    <div>
+      <div class="exp-period">Dec 2024 – Jun 2025</div>
+      <div class="exp-co">Zone24x7 (Pvt) Ltd</div>
+      <div class="exp-loc">Colombo, Sri Lanka</div>
+    </div>
+    <div>
+      <div class="exp-role">Trainee Associate Electronics Engineer</div>
+      <ul class="exp-pts">
+        <li>Assisted in the development and testing of automation and embedded system solutions across multiple product lines.</li>
+        <li>Contributed to the Alfred service robot chatbot optimization, improving response latency, performance and overall usability.</li>
+        <li>Performed SolidWorks design modifications for truck system upgrades, supporting mechanical redesign and validation workflows.</li>
+        <li>Supported end-to-end system integration, hardware debugging, and performance testing of deployed solutions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="sec-head reveal">
+    <span class="s-num">04</span>
+    <h2 class="s-title">Projects</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="proj-grid">
+
+    <div class="proj-card reveal">
+      <div class="proj-banner pg"></div>
+      <div class="proj-body">
+        <div class="proj-badge bg">⭐ Final Year Project</div>
+        <div class="proj-title">Assistive Robot for Elderly</div>
+        <p class="proj-desc">Autonomous assistive robot integrating mobility support and health monitoring. Implemented sensor fusion and control algorithms for safe indoor navigation with full mechanical design and system architecture.</p>
+        <div class="proj-foot">
+          <span class="ptag">ROS2</span><span class="ptag">Sensor Fusion</span><span class="ptag">Navigation</span><span class="ptag">C++</span>
+          <span class="pdate">Ongoing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner pb"></div>
+      <div class="proj-body">
+        <div class="proj-badge bb">🏆 International Competition</div>
+        <div class="proj-title">Autonomous Underwater Vehicle — Singapore 2024 & 2025</div>
+        <p class="proj-desc">Designed and built an AUV capable of obstacle avoidance and gate navigation fully underwater. Secured 11th place among international university teams at the Singapore competition.</p>
+        <div class="proj-foot">
+          <span class="ptag">Autonomy</span><span class="ptag">Computer Vision</span><span class="ptag">ROS</span><span class="ptag">Embedded</span>
+          <span class="pdate">Jun 2023 – Apr 2024</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner pt"></div>
+      <div class="proj-body">
+        <div class="proj-badge bt">🤖 Robotics</div>
+        <div class="proj-title">Design of a Spherical Rolling Robot</div>
+        <p class="proj-desc">Designed mechanical structure with full kinematic and dynamic analysis. Developed the control strategy and motor drive system. Simulated robot behavior using the Gazebo simulation environment.</p>
+        <div class="proj-foot">
+          <span class="ptag">Gazebo</span><span class="ptag">Control Systems</span><span class="ptag">SolidWorks</span>
+          <span class="pdate">Nov 2024 – Dec 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner pgr"></div>
+      <div class="proj-body">
+        <div class="proj-badge bgr">🌱 Autonomous</div>
+        <div class="proj-title">Autonomous Pesticide Spraying Robot</div>
+        <p class="proj-desc">Built an autonomous plant-detection and pesticide-spraying robot using Arduino and Raspberry Pi. Designed a line-following mobile platform for precision agricultural applications.</p>
+        <div class="proj-foot">
+          <span class="ptag">Arduino</span><span class="ptag">Raspberry Pi</span><span class="ptag">OpenCV</span><span class="ptag">Python</span>
+          <span class="pdate">Mar – Jun 2023</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner po"></div>
+      <div class="proj-body">
+        <div class="proj-badge bo">📡 IoT · ML</div>
+        <div class="proj-title">Environment Monitoring & Rainfall Prediction</div>
+        <p class="proj-desc">IoT-based temperature, humidity and rainfall monitoring system with a machine learning model for rainfall prediction. Real-time cloud data pipeline with actionable alerts.</p>
+        <div class="proj-foot">
+          <span class="ptag">IoT</span><span class="ptag">Machine Learning</span><span class="ptag">Python</span><span class="ptag">Firebase</span>
+          <span class="pdate">Aug – Dec 2023</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner pt"></div>
+      <div class="proj-body">
+        <div class="proj-badge bt">📍 IoT</div>
+        <div class="proj-title">GPS Bike Tracking System</div>
+        <p class="proj-desc">Developed an IoT tracking system using ESP32, GPS and GSM modules with real-time data transmission to Firebase for live location monitoring and theft detection.</p>
+        <div class="proj-foot">
+          <span class="ptag">ESP32</span><span class="ptag">GPS / GSM</span><span class="ptag">Firebase</span>
+          <span class="pdate">Jun – Jul 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner pr"></div>
+      <div class="proj-body">
+        <div class="proj-badge br">🔬 MEMS</div>
+        <div class="proj-title">MEMS-Based Micro Pump</div>
+        <p class="proj-desc">Conducted design study and simulation analysis of a micro-scale pumping mechanism using COMSOL. Evaluated performance characteristics and potential biomedical microfluidics applications.</p>
+        <div class="proj-foot">
+          <span class="ptag">COMSOL</span><span class="ptag">MEMS</span><span class="ptag">FEA</span>
+          <span class="pdate">Aug – Dec 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-banner pg"></div>
+      <div class="proj-body">
+        <div class="proj-badge bg">🌡️ Embedded</div>
+        <div class="proj-title">Temperature & Humidity Control System</div>
+        <p class="proj-desc">Designed a monitoring and control system using environmental sensors and a microcontroller. Implemented closed-loop control logic for stable and precise environmental regulation.</p>
+        <div class="proj-foot">
+          <span class="ptag">Microcontroller</span><span class="ptag">Control Logic</span><span class="ptag">Sensors</span>
+          <span class="pdate">Aug – Dec 2025</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<div class="alt-bg">
+<section id="education" class="section">
+  <div class="sec-head reveal">
+    <span class="s-num">05</span>
+    <h2 class="s-title">Education</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="edu-list">
+    <div class="edu-card reveal">
+      <div class="edu-period">2022 – Present</div>
+      <div>
+        <div class="edu-deg">B.Sc. Engineering (Hons) in Mechanical Engineering</div>
+        <div class="edu-school">University of Moratuwa, Sri Lanka</div>
+        <span class="edu-detail">CGPA: 3.67</span>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-period">2020</div>
+      <div>
+        <div class="edu-deg">G.C.E. Advanced Level</div>
+        <div class="edu-school">Devi Balika Vidyalaya, Colombo 08</div>
+        <span class="edu-detail">3A · Island Rank 176</span>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-period">2017</div>
+      <div>
+        <div class="edu-deg">G.C.E. Ordinary Level</div>
+        <div class="edu-school">Devi Balika Vidyalaya, Colombo 08</div>
+        <span class="edu-detail">9A</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- EXTRACURRICULARS -->
+<section id="extras" class="section">
+  <div class="sec-head reveal">
+    <span class="s-num">06</span>
+    <h2 class="s-title">Extracurriculars</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="extra-grid">
+    <div class="extra-card reveal">
+      <div class="extra-org">IMechE Student Chapter — UOM</div>
+      <div class="extra-role">Secretary (2026/27) · Membership Officer (2025/26)</div>
+      <p class="extra-desc">Active leadership in the Institution of Mechanical Engineers student chapter at University of Moratuwa, managing chapter operations, membership growth and professional events.</p>
+    </div>
+    <div class="extra-card reveal">
+      <div class="extra-org">Rotaract Club of UOM & Alumni</div>
+      <div class="extra-role">Chairperson × 4 Events · Company Coordinator · Content Writer</div>
+      <p class="extra-desc">Chaired Menther (2022), The Image (2023), Rotary Radiance (2023) and EnVogue (2024). Served as Company Coordinator for RUR 2022 and represented at RYLA 2023.</p>
+    </div>
+    <div class="extra-card reveal">
+      <div class="extra-org">Mora Hiking Club</div>
+      <div class="extra-role">Member · 2023 – Present</div>
+      <p class="extra-desc">Active member of the university hiking and outdoor activities club, building teamwork and resilience through expeditions and community engagement events.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" class="alt-bg">
+<section class="section">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="sec-head" style="margin-bottom:1rem">
+        <span class="s-num">07</span>
+        <h2 class="s-title">Get In Touch</h2>
+      </div>
+      <p>I'm open to internship opportunities, research collaborations, and full-time roles in robotics, automation and embedded systems. Feel free to reach out!</p>
+      <div class="c-links">
+        <a href="mailto:kisalithumara2002@gmail.com" class="c-link">
+          <div class="cli-icon">✉️</div>
+          <div><div class="cli-label">Email</div><div class="cli-val">kisalithumara2002@gmail.com</div></div>
+        </a>
+        <a href="tel:+94714426647" class="c-link">
+          <div class="cli-icon">📞</div>
+          <div><div class="cli-label">Phone</div><div class="cli-val">+94 714 426 647</div></div>
+        </a>
+        <a href="https://linkedin.com/in/kisalithumara" target="_blank" class="c-link">
+          <div class="cli-icon">💼</div>
+          <div><div class="cli-label">LinkedIn</div><div class="cli-val">linkedin.com/in/kisalithumara</div></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="ref-card reveal">
+      <div class="ref-label">// Reference</div>
+      <div class="ref-name">Dr. W.A.D.M. Jayathilake</div>
+      <div class="ref-pos">Senior Lecturer</div>
+      <div class="ref-dept">Department of Mechanical Engineering, University of Moratuwa</div>
+      <div class="ref-div"></div>
+      <ul class="ref-rows">
+        <li><div class="ci" style="width:24px;height:24px;font-size:.62rem">✉</div><a href="mailto:dumithj@uom.lk">dumithj@uom.lk</a></li>
+        <li><div class="ci" style="width:24px;height:24px;font-size:.62rem">☎</div><span>+94 715 798 037</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Kisali Thumara</div>
+  <span>Mechatronics Engineer · University of Moratuwa · Sri Lanka</span>
+  <span>© 2025 — Built for GitHub Pages</span>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 75);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
